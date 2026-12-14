@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $H(n)$ be the least integer $\\ell$ for which there is an integer $k$ with $2\\le k<\\ell$ and $\\gcd(k^n-1,\\ell^n-1)=1$.",
+      "id": "en-definition",
+      "lean_fragment": "sInf {l : ℕ | ∃ k : ℕ, 2 ≤ k ∧ k < l ∧ Nat.Coprime (k ^ n - 1) (l ^ n - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The logarithms are natural.",
+      "id": "en-logarithms",
+      "lean_fragment": "Real.exp ((n : ℝ) ^ (a / Real.log (Real.log (n : ℝ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the bounds, take $n\\ge 3$.",
+      "id": "en-cutoff",
+      "lean_fragment": "(∀ N : ℕ, ∃ n : ℕ, N < n ∧ 3 ≤ n ∧ B n (c - ε) < (H n : ℝ)) ∧\n  (∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n → (H n : ℝ) < B n (c + ε))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a real constant $c>0$ such that for every real $\\varepsilon>0$,",
+      "id": "en-shared",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$H(n)>\\exp\\!\\left(n^{(c-\\varepsilon)/\\log\\log n}\\right)$ for infinitely many positive integers $n$",
+      "id": "en-lower",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, N < n ∧ 3 ≤ n ∧ B n (c - ε) < (H n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$H(n)<\\exp\\!\\left(n^{(c+\\varepsilon)/\\log\\log n}\\right)$ for all sufficiently large positive integers $n$",
+      "id": "en-upper",
+      "lean_fragment": "∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n → (H n : ℝ) < B n (c + ε)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对正整数 $n$，令 $H(n)$ 为使某个整数 $k$ 满足 $2\\le k<\\ell$ 且 $\\gcd(k^n-1,\\ell^n-1)=1$ 的最小整数 $\\ell$。",
+      "id": "zh-definition",
+      "lean_fragment": "sInf {l : ℕ | ∃ k : ℕ, 2 ≤ k ∧ k < l ∧ Nat.Coprime (k ^ n - 1) (l ^ n - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对数取自然对数。",
+      "id": "zh-logarithms",
+      "lean_fragment": "Real.exp ((n : ℝ) ^ (a / Real.log (Real.log (n : ℝ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两个界都只考虑 $n\\ge 3$。",
+      "id": "zh-cutoff",
+      "lean_fragment": "(∀ N : ℕ, ∃ n : ℕ, N < n ∧ 3 ≤ n ∧ B n (c - ε) < (H n : ℝ)) ∧\n  (∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n → (H n : ℝ) < B n (c + ε))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在实常数 $c>0$，使得对每个实数 $\\varepsilon>0$，",
+      "id": "zh-shared",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "有无穷多个正整数 $n$ 满足 $H(n)>\\exp\\!\\left(n^{(c-\\varepsilon)/\\log\\log n}\\right)$",
+      "id": "zh-lower",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, N < n ∧ 3 ≤ n ∧ B n (c - ε) < (H n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "所有充分大的正整数 $n$ 满足 $H(n)<\\exp\\!\\left(n^{(c+\\varepsilon)/\\log\\log n}\\right)$",
+      "id": "zh-upper",
+      "lean_fragment": "∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n → (H n : ℝ) < B n (c + ε)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7efb58010979d9423bcaecefb670bb5b9d6ddf1d",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and closed Lean proposition express the same pair threshold, two strict inequalities and one common positive real constant. The normalized limit superior gives the bridge from the two independent estimates to existence.",
+      "credit": "Paul Erdős posed the question in 1974 and used Prachar’s result for an earlier lower bound. Wouter van Doorn explains the shifted-prime argument, and Kai (Steve) Fan and Paul Pollack sharpen its input. Liam Price posted the upper-bound claim, crediting GPT 5.6 Sol Pro for the proof and Claude Fable 5 for the Lean formalization.",
+      "motivation": "The smallest larger base admitting a coprime partner can grow substantially on exceptional exponents. Erdős asks whether a single constant governs the lower and upper growth scales.",
+      "statement": "Is there a real constant $c>0$ such that for every real $\\varepsilon>0$, $H(n)>\\exp\\!\\left(n^{(c-\\varepsilon)/\\log\\log n}\\right)$ for infinitely many positive integers $n$, and $H(n)<\\exp\\!\\left(n^{(c+\\varepsilon)/\\log\\log n}\\right)$ for all sufficiently large positive integers $n$?",
+      "title": "Erdős’s conjecture on a common growth constant for the pair coprimality threshold"
+    },
+    "zh": {
+      "contribution": "中英题面与闭合 Lean 命题共同刻画一对互素幂差的阈值、两条严格不等式及一个正实常数。归一化后的上极限把两项独立估计合为常数存在性。",
+      "credit": "Paul Erdős 在 1974 年提出此问，并用 Prachar 的结果证明早期下界。Wouter van Doorn 说明移位素数计数如何给出下界，Kai（Steve）Fan 和 Paul Pollack 加强该计数估计。Liam Price 发布上界主张，注明 GPT 5.6 Sol Pro 给出证明、Claude Fable 5 完成 Lean 形式化。",
+      "motivation": "成对互素阈值在某些指数上可大幅增长。Erdős 问能否用一个常数同时刻画无穷多次出现的下界和最终成立的上界。",
+      "statement": "是否存在实常数 $c>0$，使得对每个实数 $\\varepsilon>0$，有无穷多个正整数 $n$ 满足 $H(n)>\\exp\\!\\left(n^{(c-\\varepsilon)/\\log\\log n}\\right)$，且所有充分大的正整数 $n$ 满足 $H(n)<\\exp\\!\\left(n^{(c+\\varepsilon)/\\log\\log n}\\right)$？",
+      "title": "埃尔德什关于成对互素阈值增长上下界共用常数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-155345-2AAC-ErdosPairCoprimalityThresholdHasSharpGrowthConstant",
+  "review_scope": {
+    "boundary_cases": "n=1 的 H 为 3，n=0 候选空。渐近部分舍去 n<3 的有限项，ε≥c 时公式仍有定义。",
+    "correspondence": {
+      "conclusion": "对每个 ε，下界在无穷多个 n 严格成立，上界从某个阈值起对每个 n 严格成立。",
+      "correspondence": "冻结 Lean 将无穷多和最终成立改写为自然数的无界存在和尾部全称量词，与固定 E820 第 130–148 行相符。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/820.lean#L130-L148",
+      "definitions": "H 是存在一对 2≤k<ℓ 且两幂差互素时最小的 ℓ。B 是使用自然对数的统一增长函数。",
+      "hypotheses": "一个 c>0 对任意 ε>0 生效，下界和上界都只使用自然数 n≥3。阈值依 ε 选取。",
+      "reviewer": "site-review-jJeSwZcMM8u1o4JKofCvV-3PGJm1j7A21GW3xD4OKSs",
+      "scope": "仅录入式（4）与式（5）对 H 共用常数的存在性。H=3 无穷多、E770 所涉 h 及 H₁ 的式（5）延伸在原刊有各自位置。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=3 https://old.renyi.hu/~p_erdos/1974-27.pdf#page=4",
+      "source_statement": "Paul Erdős 原刊 § II，印本第 200 页的 H 定义和式（4）、（5）前后段。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=4"
+    },
+    "dependencies": "冻结目标仅导入 Mathlib。固定 E820 提供定义、非空证明和渐近量词的对照。后续书面推导使用移位素数下界、Price 上界与实序列上极限。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/820.lean#L35-L74 https://arxiv.org/html/2510.14167v1#S1.Thmthm1 https://www.erdosproblems.com/forum/thread/820/proof-claims#proof-claim-64",
+    "domains": "n 为正整数，k 与 ℓ 由 2≤k<ℓ 强制为正。n≥3 时实值对数和实幂按字面解释，c、ε 为正实数。",
+    "nonvacuity": "n=1 取 (2,3)，n≥2 取 (2,2^n−1)。自然数良序使每个正指数的非空候选集达到下确界。",
+    "preparer": "site-publication-7efb58010979d9423bcaecefb670bb5b9d6ddf1d",
+    "reviewer": "site-review-jJeSwZcMM8u1o4JKofCvV-3PGJm1j7A21GW3xD4OKSs",
+    "source_sha256": "4a07b8f43715910f63163d3f6adcc8a738ce829a75d52f59ab255866db0290b4",
+    "target_digest": "9d2267a2f7d7ab0121c3d13733b8ec566926dd3b8e8fe8ab5326df4a74108041"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section II, printed p. 200, equations 4 and 5 and the paragraph introducing them.",
+    "path": "README.md",
+    "prior_credit": "Erdős proved the earlier lower bound in equation 3. Wouter van Doorn described how shifted-prime estimates yield the conjectured lower scale, and Fan and Pollack supply a positive lower constant. Liam Price posted a Lean attachment for an upper bound at the logarithm-of-two constant.",
+    "revision": "7efb58010979d9423bcaecefb670bb5b9d6ddf1d",
+    "sha256": "4a07b8f43715910f63163d3f6adcc8a738ce829a75d52f59ab255866db0290b4"
+  },
+  "source_digest": "4a07b8f43715910f63163d3f6adcc8a738ce829a75d52f59ab255866db0290b4",
+  "sources": {
+    "README.md": {
+      "sha256": "4a07b8f43715910f63163d3f6adcc8a738ce829a75d52f59ab255866db0290b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet H := fun n : ℕ =>\n  sInf {l : ℕ | ∃ k : ℕ, 2 ≤ k ∧ k < l ∧ Nat.Coprime (k ^ n - 1) (l ^ n - 1)}\nlet B := fun (n : ℕ) (a : ℝ) =>\n  Real.exp ((n : ℝ) ^ (a / Real.log (Real.log (n : ℝ))))\n∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε →\n  (∀ N : ℕ, ∃ n : ℕ, N < n ∧ 3 ≤ n ∧ B n (c - ε) < (H n : ℝ)) ∧\n  (∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n → (H n : ℝ) < B n (c + ε))\n)\n",
+    "state": "preparing",
+    "target_digest": "9d2267a2f7d7ab0121c3d13733b8ec566926dd3b8e8fe8ab5326df4a74108041"
+  },
+  "target_id": "proposition"
+}
