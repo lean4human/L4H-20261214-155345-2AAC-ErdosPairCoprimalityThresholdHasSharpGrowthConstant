@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9d2267a2f7d7ab0121c3d13733b8ec566926dd3b8e8fe8ab5326df4a74108041",
-      "source": {
-        "revision": "7efb58010979d9423bcaecefb670bb5b9d6ddf1d",
-        "path": "README.md",
-        "sha256": "4a07b8f43715910f63163d3f6adcc8a738ce829a75d52f59ab255866db0290b4",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section II, printed p. 200, equations 4 and 5 and the paragraph introducing them.",
-        "prior_credit": "Erdős proved the earlier lower bound in equation 3. Wouter van Doorn described how shifted-prime estimates yield the conjectured lower scale, and Fan and Pollack supply a positive lower constant. Liam Price posted a Lean attachment for an upper bound at the logarithm-of-two constant."
-      },
       "reading": {
         "en": {
           "statement": "Is there a real constant $c>0$ such that for every real $\\varepsilon>0$, $H(n)>\\exp\\!\\left(n^{(c-\\varepsilon)/\\log\\log n}\\right)$ for infinitely many positive integers $n$, and $H(n)<\\exp\\!\\left(n^{(c+\\varepsilon)/\\log\\log n}\\right)$ for all sufficiently large positive integers $n$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于成对互素阈值增长上下界共用常数的猜想",
           "value": "该目标要求存在一个同时控制两个界的常数，并明确保留指数的无穷多与最终成立两个量词。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 的 H 为 3，n=0 候选空。渐近部分舍去 n<3 的有限项，ε≥c 时公式仍有定义。",
+        "correspondence": {
+          "conclusion": "对每个 ε，下界在无穷多个 n 严格成立，上界从某个阈值起对每个 n 严格成立。",
+          "correspondence": "冻结 Lean 将无穷多和最终成立改写为自然数的无界存在和尾部全称量词，与固定 E820 第 130–148 行相符。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/820.lean#L130-L148",
+          "definitions": "H 是存在一对 2≤k<ℓ 且两幂差互素时最小的 ℓ。B 是使用自然对数的统一增长函数。",
+          "hypotheses": "一个 c>0 对任意 ε>0 生效，下界和上界都只使用自然数 n≥3。阈值依 ε 选取。",
+          "reviewer": "site-review-jJeSwZcMM8u1o4JKofCvV-3PGJm1j7A21GW3xD4OKSs",
+          "scope": "仅录入式（4）与式（5）对 H 共用常数的存在性。H=3 无穷多、E770 所涉 h 及 H₁ 的式（5）延伸在原刊有各自位置。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=3 https://old.renyi.hu/~p_erdos/1974-27.pdf#page=4",
+          "source_statement": "Paul Erdős 原刊 § II，印本第 200 页的 H 定义和式（4）、（5）前后段。https://old.renyi.hu/~p_erdos/1974-27.pdf#page=4"
+        },
+        "dependencies": "冻结目标仅导入 Mathlib。固定 E820 提供定义、非空证明和渐近量词的对照。后续书面推导使用移位素数下界、Price 上界与实序列上极限。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/820.lean#L35-L74 https://arxiv.org/html/2510.14167v1#S1.Thmthm1 https://www.erdosproblems.com/forum/thread/820/proof-claims#proof-claim-64",
+        "domains": "n 为正整数，k 与 ℓ 由 2≤k<ℓ 强制为正。n≥3 时实值对数和实幂按字面解释，c、ε 为正实数。",
+        "evidence": {
+          "audit_sha256": "9e2298e1af1d691231c4ded03a896c5d17ab57ba20390e8d6dd7e29dd44bf3ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1544d7ec1488af6cd54c66c6996808b34776358cfe3ef69fa796eec35e7de0f"
+        },
+        "nonvacuity": "n=1 取 (2,3)，n≥2 取 (2,2^n−1)。自然数良序使每个正指数的非空候选集达到下确界。",
+        "preparer": "site-publication-7efb58010979d9423bcaecefb670bb5b9d6ddf1d",
+        "reviewer": "site-review-jJeSwZcMM8u1o4JKofCvV-3PGJm1j7A21GW3xD4OKSs",
+        "source_sha256": "4a07b8f43715910f63163d3f6adcc8a738ce829a75d52f59ab255866db0290b4",
+        "target_digest": "9d2267a2f7d7ab0121c3d13733b8ec566926dd3b8e8fe8ab5326df4a74108041"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed p. 200, equations 4 and 5 and the paragraph introducing them.",
+        "path": "README.md",
+        "prior_credit": "Erdős proved the earlier lower bound in equation 3. Wouter van Doorn described how shifted-prime estimates yield the conjectured lower scale, and Fan and Pollack supply a positive lower constant. Liam Price posted a Lean attachment for an upper bound at the logarithm-of-two constant.",
+        "revision": "7efb58010979d9423bcaecefb670bb5b9d6ddf1d",
+        "sha256": "4a07b8f43715910f63163d3f6adcc8a738ce829a75d52f59ab255866db0290b4"
+      },
+      "state": "ready",
+      "target_digest": "9d2267a2f7d7ab0121c3d13733b8ec566926dd3b8e8fe8ab5326df4a74108041"
     }
   }
 }
